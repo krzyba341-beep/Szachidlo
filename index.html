@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Chess Online</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+</head>
+<body>
+<header><div class="brand">♞ ROYAL CHESS</div><span>ONLINE</span></header>
+<main>
+<section id="lobby" class="lobby">
+  <div class="intro">
+    <p class="eyebrow">GRAJ ZE ZNAJOMYMI</p>
+    <h1>Twoja szachownica.<br><em>Twoja partia.</em></h1>
+    <p>Utwórz prywatny pokój, wyślij koledze kod i grajcie na dwóch różnych komputerach.</p>
+  </div>
+  <div class="panel">
+    <label for="playerName">Twoja nazwa</label>
+    <input id="playerName" maxlength="18" value="Gracz" placeholder="Twoja nazwa">
+    <button id="createBtn" class="primary">＋ Utwórz pokój</button>
+    <div class="separator">LUB DOŁĄCZ DO GRY</div>
+    <label for="roomCode">Kod pokoju</label>
+    <input id="roomCode" maxlength="6" placeholder="NP. A7K2Q9" class="code">
+    <button id="joinBtn" class="secondary">Dołącz do pokoju</button>
+    <p id="lobbyMessage" class="message"></p>
+  </div>
+</section>
+
+<section id="game" class="hidden">
+  <div class="game-head">
+    <div><p class="eyebrow">POKÓJ <b id="codeLabel"></b></p><h2 id="status">Oczekiwanie na kolegę…</h2></div>
+    <button id="copyBtn" class="secondary">Kopiuj kod</button>
+  </div>
+  <div class="game-layout">
+    <div class="board-column">
+      <div class="player"><span>♟</span><b id="blackName">Czarne</b><small id="blackClock"></small></div>
+      <div id="board" class="board"></div>
+      <div class="player"><span>♙</span><b id="whiteName">Białe</b><small id="whiteClock"></small></div>
+    </div>
+    <aside>
+      <div class="panel">
+        <p class="eyebrow">GRAM JAKO</p><div id="myColor" class="my-color">—</div>
+        <p id="turnText" class="muted">Łączenie…</p>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">HISTORIA RUCHÓW</p><div id="history">Brak ruchów</div>
+      </div>
+      <button id="newGameBtn" class="primary">Nowa partia / rewanż</button>
+      <p class="hint">Ruchy są sprawdzane przez serwer. Jeśli zamkniesz kartę, pokój zostanie zakończony.</p>
+    </aside>
+  </div>
+  <p id="gameMessage" class="message"></p>
+</section>
+</main>
+<footer>Royal Chess · Prywatne pokoje szachowe</footer>
+<script src="script.js"></script>
+</body>
+</html>
